@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800;900&family=Noto+Sans+Hebrew:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+    --primary: 58 100% 50%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 4%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 12%;
+    --input: 0 0% 90%;
+    --ring: 58 100% 50%;
+    --radius: 0;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 58 100% 50%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 58 100% 50%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans Hebrew', 'Noto Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Noto Sans Hebrew', 'Noto Sans', sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    font-family: 'Noto Sans Hebrew', 'Noto Sans', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .editorial-heading {
+    font-family: 'Noto Sans Hebrew', 'Noto Sans', sans-serif;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .editorial-subheading {
+    font-family: 'Noto Sans Hebrew', 'Noto Sans', sans-serif;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .stat-box {
+    @apply border border-black bg-white px-6 py-4 text-center;
+  }
+
+  .stat-box-dark {
+    @apply border border-black bg-[#0A0A0A] px-6 py-4 text-center text-white;
+  }
+
+  .btn-primary {
+    @apply bg-[#FFF200] text-[#0A0A0A] border border-[#0A0A0A] px-8 py-4 font-bold uppercase tracking-wide text-sm hover:bg-[#0A0A0A] hover:text-[#FFF200] transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-[#0A0A0A] border border-[#0A0A0A] px-8 py-4 font-bold uppercase tracking-wide text-sm hover:bg-[#0A0A0A] hover:text-white transition-all duration-200;
+  }
+
+  .card-editorial {
+    @apply border border-[#0A0A0A] bg-white p-0 overflow-hidden;
+  }
+
+  .tag-yellow {
+    @apply bg-[#FFF200] text-[#0A0A0A] px-3 py-1 text-xs font-bold uppercase tracking-wider;
+  }
+
+  .grid-lines {
+    background-image: 
+      linear-gradient(to right, rgba(10,10,10,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10,10,10,0.05) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
