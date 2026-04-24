@@ -27,6 +27,20 @@ export default app;
 if (env.isProduction) {
   const { serve } = await import("@hono/node-server");
   const { serveStaticFiles } = await import("./lib/vite");
+
+  // Run DB migrations on startup
+  try {
+    const { migrate } = await import("drizzle-orm/mysql2/migrator");
+    const { getPool } = await import("./queries/connection");
+    const { drizzle } = await import("drizzle-orm/mysql2");
+    const pool = getPool();
+    const migrationDb = drizzle(pool);
+    await migrate(migrationDb, { migrationsFolder: "./db/migrations" });
+    console.log("DB migrations applied");
+  } catch (e) {
+    console.warn("DB migration skipped:", (e as Error).message);
+  }
+
   serveStaticFiles(app);
 
   const port = parseInt(process.env.PORT || "3000");
