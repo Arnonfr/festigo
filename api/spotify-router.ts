@@ -3,9 +3,7 @@ import { createRouter, publicQuery } from "./middleware";
 import { getDb } from "./queries/connection";
 import { artists, concerts } from "@db/schema";
 import { eq } from "drizzle-orm";
-
-// Spotify API constants
-const SPOTIFY_CLIENT_ID = "6e04ab88b20b417fab92e6607f064899";
+import { runScraper } from "./services/concert-scraper";
 
 export const spotifyRouter = createRouter({
   // Connect with access token (sent from client after PKCE flow)
@@ -25,13 +23,12 @@ export const spotifyRouter = createRouter({
       const topData = await topRes.json() as any;
       const spotifyArtists = topData.items || [];
 
-      // Match with our database
       const db = getDb();
       const dbArtists = await db.select().from(artists);
       const dbNames = new Map(dbArtists.map((a) => [a.name.toLowerCase(), a.id]));
 
       const matched: Array<{ id: number; name: string; genre: string | null; imageUrl: string | null }> = [];
-      const unmatched: Array<{ name: string; spotifyId: string; imageUrl: string | null }> = [];
+      const newlyInserted: Array<{ id: number; name: string; genre: string | null; imageUrl: string | null }> = [];
 
       for (const sa of spotifyArtists) {
         const name = sa.name as string;
@@ -46,15 +43,31 @@ export const spotifyRouter = createRouter({
             imageUrl: sa.images?.[0]?.url || null,
           });
         } else {
-          unmatched.push({
-            name,
-            spotifyId: sa.id as string,
-            imageUrl: sa.images?.[0]?.url || null,
-          });
+          // Insert new artist into DB
+          try {
+            const [inserted] = await db.insert(artists).values({
+              name,
+              spotifyId: sa.id as string,
+              genre: sa.genres?.[0] || null,
+              popularity: sa.popularity || null,
+              imageUrl: sa.images?.[0]?.url || null,
+            });
+            const newId = (inserted as any).insertId;
+            newlyInserted.push({ id: newId, name, genre: sa.genres?.[0] || null, imageUrl: sa.images?.[0]?.url || null });
+          } catch {
+            // Artist might already exist from concurrent insert — skip
+          }
         }
       }
 
-      return { matched, unmatched, totalFetched: spotifyArtists.length };
+      // Scrape concerts for newly inserted artists in background
+      if (newlyInserted.length > 0) {
+        const names = newlyInserted.map((a) => a.name);
+        runScraper({ artistsToScrape: names, demoMode: false }).catch(() => {});
+      }
+
+      const allArtists = [...matched, ...newlyInserted];
+      return { matched: allArtists, newlyInserted, totalFetched: spotifyArtists.length };
     }),
 });
 

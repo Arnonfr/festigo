@@ -78,7 +78,7 @@ export function useSpotify() {
         const tokenData = await tokenRes.json();
         const accessToken = tokenData.access_token;
 
-        // Send access token to server to match with our DB
+        // Send access token to server — matches existing artists AND inserts new ones
         const result = await connectMutation.mutateAsync({ accessToken });
 
         localStorage.removeItem("spotify_code_verifier");
